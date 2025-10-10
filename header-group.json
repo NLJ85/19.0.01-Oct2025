@@ -1,0 +1,26 @@
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "announcement_bar": {
+      "type": "pxs-announcement-bar",
+      "settings": {
+        "announcement_home_only": true,
+        "announcement_background": "#4D6055"
+      }
+    },
+    "header": {
+      "type": "static-header",
+      "settings": {
+        "logo_width": 125,
+        "center-header": false,
+        "cart-icon": "bag",
+        "top-level-columns": "one-column"
+      }
+    }
+  },
+  "order": [
+    "announcement_bar",
+    "header"
+  ]
+}
