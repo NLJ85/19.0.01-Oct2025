@@ -1,0 +1,124 @@
+<script type="application/ld+json">
+{
+"@context":"https://schema.org",
+"@type":"Organization",
+"name":"{{ shop.name }}",
+"url":"{{ shop.url }}",
+"logo":"{{ shop.brand.logo | image_url: width: 500 }}",
+"sameAs":[
+{% if settings.facebook-url != blank %}"{{ settings.facebook-url }}",{% endif %}
+{% if settings.instagram-url != blank %}"{{ settings.instagram-url }}",{% endif %}
+{% if settings.pinterest-url != blank %}"{{ settings.pinterest-url }}",{% endif %}
+{% if settings.x-url != blank %}"{{ settings.x-url }}",{% endif %}
+{% if settings.youtube-url != blank %}"{{ settings.youtube-url }}"{% endif %}
+],
+"contactPoint":{
+"@type":"ContactPoint",
+"contactType":"Customer Service",
+"url":"{{ shop.url }}{{ routes.root_url }}pages/contact"
+}
+}
+</script>
+{% if template contains 'product' %}
+<script type="application/ld+json">
+{
+"@context":"https://schema.org",
+"@type":"Product",
+"name":"{{ product.title | escape }}",
+"description":"{{ product.description | strip_html | truncate: 500 | escape }}",
+"image":{% if product.featured_image %}"https:{{ product.featured_image | img_url: '1024x1024' }}"{% else %}[]{% endif %},
+"brand":{
+"@type":"Brand",
+"name":"{{ product.vendor | escape }}"
+},
+"offers":{
+"@type":"Offer",
+"url":"{{ shop.url }}{{ product.url }}",
+"priceCurrency":"{{ cart.currency.iso_code }}",
+"price":"{{ product.price | money_without_currency | remove: ',' }}",
+"availability":"{% if product.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}",
+"seller":{
+"@type":"Organization",
+"name":"{{ shop.name }}"
+}
+}{% if product.metafields.reviews.rating.value %},
+"aggregateRating":{
+"@type":"AggregateRating",
+"ratingValue":"{{ product.metafields.reviews.rating.value }}",
+"reviewCount":"{{ product.metafields.reviews.rating_count }}"
+}{% endif %}
+}
+</script>
+{% endif %}
+{% if template == 'index' %}
+<script type="application/ld+json">
+{
+"@context":"https://schema.org",
+"@type":"WebSite",
+"name":"{{ shop.name }}",
+"url":"{{ shop.url }}",
+"potentialAction":{
+"@type":"SearchAction",
+"target":"{{ shop.url }}{{ routes.search_url }}?q={search_term_string}",
+"query-input":"required name=search_term_string"
+}
+}
+</script>
+{% endif %}
+{% if template contains 'collection' %}
+<script type="application/ld+json">
+{
+"@context":"https://schema.org",
+"@type":"CollectionPage",
+"name":"{{ collection.title | escape }}",
+"description":"{{ collection.description | strip_html | truncate: 500 | escape }}",
+"url":"{{ shop.url }}{{ collection.url }}",
+"breadcrumb":{
+"@type":"BreadcrumbList",
+"itemListElement":[
+{
+"@type":"ListItem",
+"position":1,
+"name":"Home",
+"item":"{{ shop.url }}"
+},
+{
+"@type":"ListItem",
+"position":2,
+"name":"{{ collection.title | escape }}",
+"item":"{{ shop.url }}{{ collection.url }}"
+}
+]
+}
+}
+</script>
+{% endif %}
+{% if template == 'article' %}
+<script type="application/ld+json">
+{
+"@context":"https://schema.org",
+"@type":"BlogPosting",
+"headline":"{{ article.title | escape }}",
+"articleBody":"{{ article.content | strip_html | truncate: 1000 | escape }}",
+"image":"{% if article.image %}https:{{ article.image | img_url: '1024x1024' }}{% endif %}",
+"datePublished":"{{ article.published_at | date: '%Y-%m-%d' }}",
+"dateModified":"{{ article.updated_at | date: '%Y-%m-%d' }}",
+"author":{
+"@type":"Person",
+"name":"{{ article.author }}"
+},
+"publisher":{
+"@type":"Organization",
+"name":"{{ shop.name }}",
+"logo":{
+"@type":"ImageObject",
+"url":"{{ shop.brand.logo | image_url: width: 500 }}"
+}
+},
+"mainEntityOfPage":{
+"@type":"WebPage",
+"@id":"{{ shop.url }}{{ article.url }}"
+}
+}
+</script>
+{% endif %}

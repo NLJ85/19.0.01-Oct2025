@@ -1,0 +1,1 @@
+!function(){"use strict";var t=window.Theme||{};t.init=function(){console.log("Atlantic Theme v19.1.0 Initialized")},document.addEventListener("DOMContentLoaded",(function(){t.init()}))}();
